@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تتبع العادات اليومية</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .progress-container {
+      background-color: #e0e0e0;
+      border-radius: 5px;
+      overflow: hidden;
+      height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background-color: #4caf50;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .score {
+      text-align: right;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 15px;
+      }
+
+      table, th, td {
+        font-size: 14px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>تتبع العادات اليومية</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>العادة</th>
+          <th>تم الإنجاز</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>الاستيقاظ مبكرًا</td>
+          <td><input type="checkbox" class="habit" /></td>
+        </tr>
+        <tr>
+          <td>ممارسة الرياضة</td>
+          <td><input type="checkbox" class="habit" /></td>
+        </tr>
+        <tr>
+          <td>قراءة كتاب</td>
+          <td><input type="checkbox" class="habit" /></td>
+        </tr>
+        <tr>
+          <td>شرب الماء</td>
+          <td><input type="checkbox" class="habit" /></td>
+        </tr>
+        <tr>
+          <td>تدوين المهام</td>
+          <td><input type="checkbox" class="habit" /></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="score" id="score">النسبة: 0%</div>
+  </div>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.habit');
+    const progressBar = document.getElementById('progressBar');
+    const scoreDisplay = document.getElementById('score');
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const percent = Math.round((checked / total) * 100);
+      progressBar.style.width = percent + '%';
+      scoreDisplay.textContent = 'النسبة: ' + percent + '%';
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+  </script>
+</body>
+</html>
